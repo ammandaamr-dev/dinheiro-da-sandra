@@ -46,9 +46,9 @@ export default function Inicio() {
     <main className="tela inicio">
       <header className="topo-marca surge" style={{ '--d': 0 }}>
         <Emblema className="emblema" />
-        <p className="logo" aria-label="Dinheiro da Sandra">
-          <span className="logo-dinheiro" aria-hidden="true">Dinheiro</span>
-          <span className="logo-sandra" aria-hidden="true">da Sandra</span>
+        <p className="logo">
+          <span className="logo-dinheiro">Dinheiro </span>
+          <span className="logo-sandra">da Sandra</span>
         </p>
         <span className="enfeite" aria-hidden="true" />
       </header>
