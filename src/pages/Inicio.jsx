@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react'
 import { useDados } from '../lib/store.jsx'
 import { brl } from '../lib/money.js'
 import { Icon } from '../components/Icons.jsx'
-import { Moedas, Casa3D, Bolsa3D, Emblema } from '../components/Ilustracoes.jsx'
+import { Moedas, Casa3D, Bolsa3D } from '../components/Ilustracoes.jsx'
+import Logo from '../components/Logo.jsx'
 import { ir } from '../lib/router.js'
 import { lerConfig } from '../lib/db.js'
 import { diaDaSemana, dataAmigavel, hojeISO } from '../lib/dates.js'
@@ -44,13 +45,8 @@ export default function Inicio() {
 
   return (
     <main className="tela inicio">
-      <header className="topo-marca surge" style={{ '--d': 0 }}>
-        <Emblema className="emblema" />
-        <p className="logo">
-          <span className="logo-dinheiro">Dinheiro </span>
-          <span className="logo-sandra">da Sandra</span>
-        </p>
-        <span className="enfeite" aria-hidden="true" />
+      <header className="topo-marca">
+        <Logo />
       </header>
       <div className="saudacao surge" style={{ '--d': 0.5 }}>
         <h1 className="ola" tabIndex={-1}>Olá, Sandra!</h1>

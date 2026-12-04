@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import '@fontsource-variable/figtree'
+import '@fontsource-variable/fraunces/wght.css'
 import App from './App.jsx'
 import { DadosProvider } from './lib/store.jsx'
 import { AvisoProvider } from './components/ui.jsx'
