@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Tela, Botao, CampoDinheiro, Opcoes, CampoTexto } from '../components/ui.jsx'
 import { Icon, CATEGORIAS, rotulo } from '../components/Icons.jsx'
+import { Casa3D, Bolsa3D } from '../components/Ilustracoes.jsx'
 import { validarValor, paraCentavos, brl } from '../lib/money.js'
 import { dataAmigavel, hojeISO } from '../lib/dates.js'
 import { ir, irParaInicio } from '../lib/router.js'
@@ -40,10 +41,10 @@ export default function Fluxo({ tipo, passo, rascunho: r, setRascunho, query }) 
     <Tela titulo="Sandra, esse gasto foi da casa ou pessoal?">
       {etapa}
       <div className="escolha-dupla">
-        {[['casa', 'casa', 'Da casa'], ['pessoal', 'bolsa', 'Pessoal']].map(([v, ic, nome]) => (
+        {[['casa', Casa3D, 'Da casa'], ['pessoal', Bolsa3D, 'Pessoal']].map(([v, Ilustra, nome]) => (
           <button key={v} type="button" className="escolha-grande" aria-pressed={r.classificacao === v}
             onClick={() => { set(r.classificacao === v ? {} : { classificacao: v, categoria: '' }); ir(`${base}/3`) }}>
-            <span className="medal medal-rosa medal-lg" aria-hidden="true"><Icon name={ic} size={48} /></span>
+            <Ilustra className="escolha-ilustra" />
             <span>{nome}</span>
           </button>
         ))}
@@ -63,7 +64,7 @@ export default function Fluxo({ tipo, passo, rascunho: r, setRascunho, query }) 
 
   if (passo === 'pronto') return (
     <Tela titulo={tipo === 'entrada' ? 'Prontinho, Sandra! Seu dinheiro foi anotado.' : 'Prontinho, Sandra! Seu gasto foi anotado.'} semVoltar className="tela-pronto">
-      <div className="pronto-selo" aria-hidden="true"><Icon name="ok" size={72} /></div>
+      <div className="pronto-selo" aria-hidden="true"><Icon name="ok" size={72} /><span className="chuva">{[[-90,-70],[85,-80],[-110,10],[115,0],[-70,85],[75,90],[0,-115],[0,115]].map(([x, y], i) => <i key={i} style={{ '--x': x + 'px', '--y': y + 'px' }} />)}</span></div>
       <p className="texto-grande">Agora sobrou <strong>{brl(totais.sobrou)}</strong>.</p>
       <Botao tom="ouro" className="btn-largo" onClick={() => irParaInicio()}>Voltar ao início</Botao>
     </Tela>

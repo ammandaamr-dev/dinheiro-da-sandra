@@ -11,7 +11,7 @@ const checar = (cond, nome) => { if (cond) { ok++; console.log('✓', nome) } el
 const n = (s) => (s || '').replace(/ /g, ' ').trim()
 
 const b = await chromium.launch()
-const ctx = await b.newContext({ ...devices['Pixel 7'] })
+const ctx = await b.newContext({ ...devices['Pixel 7'], reducedMotion: 'reduce' })
 const p = await ctx.newPage()
 const erros = []
 p.on('pageerror', (e) => erros.push(e.message))

@@ -30,6 +30,6 @@ export default function App() {
 
   return <>
     {falha && <p className="faixa-erro" role="alert">Sandra, este navegador não deixou guardar as anotações. Abra o aplicativo pelo ícone da tela inicial ou fora da “janela anônima”.</p>}
-    {tela}
+    <div key={caminho} className="palco">{tela}</div>
   </>
 }
