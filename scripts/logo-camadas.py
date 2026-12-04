@@ -15,10 +15,29 @@ yy, xx = np.mgrid[0:H, 0:W]
 gold = (a[..., 1] - a[..., 2] > 35) & (a[..., 0] > 150)
 pink = (a[..., 0] - a[..., 1] > 60) & (a[..., 2] > a[..., 1])
 grow = lambda m: np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(7))) > 0
-star = grow(gold & (xx > 722) & (xx < 800) & (yy > 360) & (yy < 440)) & ~pink & (xx > 718)
-coins = grow(gold & (xx > 590) & (xx < 770) & (yy > 425) & (yy < 590)) & ~pink & ~star
-alpha[yy >= 973] = 0  # sem a faixa dourada
-X0, Y0, X1, Y1 = 265, 250, 1000, 975
+# Moedas e estrelinha: partes douradas soltas, achadas a partir de uma "semente"
+# e crescendo só por pixels ligados. Todo o resto (inclusive a ponta do laço
+# que chega perto das moedas) continua na letra D.
+solido = alpha > 0.25
+def crescer(sementes, dentro):
+    m = np.zeros_like(dentro)
+    for (x, y) in sementes: m[y, x] = True
+    m &= dentro
+    while True:
+        novo = grow(m) & dentro
+        if (novo == m).all(): return m
+        m = novo
+douradinho = solido & (a[..., 1] - a[..., 2] > 45)
+coins_core = crescer([(680, 470), (690, 520), (700, 560)], douradinho & (yy > 400) & (yy < 620) & (xx > 595))
+star_core = crescer([(755, 410)], douradinho & (yy < 450) & (xx > 700))
+outros = grow(solido & ~coins_core & ~star_core)
+borda = lambda m: grow(grow(m)) & (alpha > 0) & ~pink & ~(outros & ~m)
+coins = borda(coins_core) & (xx > 595)
+star = borda(star_core) & ~coins
+# sem a faixa dourada: some só o que é dourado embaixo do nome (o "S" rosa desce até ali e fica inteiro)
+faixa = grow(grow((a[..., 1] - a[..., 2] > 25) & (yy > 940))) & (yy > 930) & ~pink
+alpha[faixa] = 0
+X0, Y0, X1, Y1 = 265, 250, 1000, 1000
 camadas = {
     'd': np.where(coins | star | (yy >= 700), 0, alpha),
     'moedas': alpha * coins,
