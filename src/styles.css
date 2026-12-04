@@ -324,41 +324,25 @@ input[type="date"] { min-height: var(--toque); }
 
 /* ===== Marca no topo (logo da Amanda, animado) ===== */
 .topo-marca {
-  position: relative; overflow: hidden;
-  margin: calc(-1 * max(16px, env(safe-area-inset-top))) -16px 0; padding: calc(max(16px, env(safe-area-inset-top)) + .6rem) 16px 1.1rem;
-  background:
-    radial-gradient(90% 120% at 0% 0%, rgba(246,183,196,.45) 0, rgba(246,183,196,0) 60%),
-    radial-gradient(70% 120% at 100% 100%, rgba(255,215,0,.16) 0, rgba(255,215,0,0) 60%),
-    #FCF6F0;
+  position: relative; overflow: hidden; display: flex; justify-content: center;
+  margin: calc(-1 * max(16px, env(safe-area-inset-top))) -16px 0; padding: calc(max(16px, env(safe-area-inset-top)) + .4rem) 16px 1rem;
+  background: #FCF6F1; /* mesmo creme do logo */
   border-radius: 0 0 36px 36px;
-  box-shadow: 0 1px 0 rgba(212,175,55,.5), 0 18px 30px -24px rgba(166,106,0,.6);
+  box-shadow: 0 1px 0 rgba(212,175,55,.45), 0 18px 30px -24px rgba(166,106,0,.55);
 }
-@media (min-width: 480px) { .topo-marca { margin-left: -24px; margin-right: -24px; padding-left: 24px; padding-right: 24px; } }
+@media (min-width: 480px) { .topo-marca { margin-left: -24px; margin-right: -24px; } }
 @media (min-width: 600px) { .topo-marca { margin: 0; border-radius: 32px; padding-top: 1rem; } }
-.logo-marca { display: flex; align-items: center; justify-content: center; gap: .6rem; }
-.mono { width: 5.6rem; height: auto; flex: none; overflow: visible; }
-.logo-nome { display: grid; justify-items: start; line-height: 1; margin: 0; }
-.logo-linha1 { font-family: 'Figtree Variable', sans-serif; font-weight: 350; font-size: 1.45rem; color: #A8475F; letter-spacing: .01em; }
-.logo-linha2 { font-family: 'Fraunces Variable', Georgia, serif; font-weight: 800; font-size: 2.5rem; color: #A8475F; letter-spacing: -.01em; margin-top: .05rem; }
-.faixa { width: 100%; min-width: 8rem; height: .7rem; margin-top: .15rem; overflow: visible; }
+.logo-img { position: relative; width: min(17rem, 74vw); aspect-ratio: 735 / 725; }
+.camada { position: absolute; height: auto; user-select: none; -webkit-user-drag: none; pointer-events: none; }
 
-/* Animações do logo: só no desenho, nunca no texto */
-.mono-traco { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; animation: desenhar .9s cubic-bezier(.65,0,.35,1) forwards; }
-.mono-traco.t2 { animation-delay: .35s; animation-duration: .45s; }
-.mono-traco.t3 { animation-delay: .65s; animation-duration: .7s; }
-@keyframes desenhar { 0% { stroke-dashoffset: 1; opacity: 0; } 2% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 1; } }
-.mono-moeda { opacity: 0; animation: cair .55s cubic-bezier(.34,1.56,.64,1) forwards; }
-.mono-moeda.m2 { animation-delay: 1.05s; }
-.mono-moeda.m1 { animation-delay: 1.25s; }
-.mono-moeda.m0 { animation-delay: 1.45s; }
-@keyframes cair { from { opacity: 0; transform: translateY(-26px); } 60% { opacity: 1; } to { opacity: 1; transform: none; } }
-.mono-brilho { transform-box: fill-box; transform-origin: center; opacity: 0; animation: aparecer-brilho .5s 1.8s ease-out forwards, piscar-estrela 2.8s 2.3s ease-in-out infinite; }
-@keyframes aparecer-brilho { from { opacity: 0; transform: scale(0) rotate(-90deg); } to { opacity: 1; transform: none; } }
-@keyframes piscar-estrela { 0%, 100% { transform: scale(1) rotate(0); opacity: 1; } 50% { transform: scale(.6) rotate(45deg); opacity: .55; } }
-.faixa-traco { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; animation: desenhar 1s 1.5s cubic-bezier(.65,0,.35,1) forwards; }
-.logo-nome { animation: surgir-baixo .6s .2s cubic-bezier(.2,.8,.2,1) both; }
-@media (prefers-reduced-motion: reduce) {
-  .mono-traco, .faixa-traco { stroke-dashoffset: 0 !important; opacity: 1 !important; }
-  .mono-moeda, .mono-brilho { opacity: 1 !important; }
-}
+/* Animações: só no desenho; o texto apenas aparece e fica parado */
+.camada-d { animation: d-surge 1s cubic-bezier(.65,0,.35,1) both; }
+@keyframes d-surge { from { clip-path: inset(0 100% 0 0); opacity: .2; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
+.camada-moedas { animation: moedas-caem .7s .85s cubic-bezier(.34,1.56,.64,1) both; }
+@keyframes moedas-caem { from { opacity: 0; transform: translateY(-45%) scale(.9); } 50% { opacity: 1; } to { opacity: 1; transform: none; } }
+.camada-brilho { transform-origin: 50% 55%; animation: brilho-entra .5s 1.4s cubic-bezier(.34,1.56,.64,1) both, brilho-pisca 2.6s 1.9s ease-in-out infinite; }
+@keyframes brilho-entra { from { opacity: 0; transform: scale(0) rotate(-90deg); } to { opacity: 1; transform: none; } }
+@keyframes brilho-pisca { 0%, 100% { transform: scale(1) rotate(0); opacity: 1; } 50% { transform: scale(.65) rotate(25deg); opacity: .6; } }
+.camada-texto { animation: surgir-baixo .7s .35s cubic-bezier(.2,.8,.2,1) both; }
+@media (prefers-reduced-motion: reduce) { .camada { animation: none !important; opacity: 1 !important; clip-path: none !important; transform: none !important; } }
 .saudacao { margin-top: -.1rem; }
