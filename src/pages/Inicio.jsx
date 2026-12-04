@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useDados } from '../lib/store.jsx'
 import { brl } from '../lib/money.js'
 import { Icon } from '../components/Icons.jsx'
-import { Moedas, Casa3D, Bolsa3D } from '../components/Ilustracoes.jsx'
+import { Moedas, Casa3D, Bolsa3D, Emblema } from '../components/Ilustracoes.jsx'
 import { ir } from '../lib/router.js'
 import { lerConfig } from '../lib/db.js'
 import { diaDaSemana, dataAmigavel, hojeISO } from '../lib/dates.js'
@@ -44,20 +44,24 @@ export default function Inicio() {
 
   return (
     <main className="tela inicio">
-      <header className="topo surge" style={{ '--d': 0 }}>
-        <span className="avatar" aria-hidden="true">S</span>
-        <div>
-          <h1 className="ola" tabIndex={-1}>Olá, Sandra!</h1>
-          <p className="hoje">{dia[0].toUpperCase() + dia.slice(1)}, {dataAmigavel(hoje).replace('Hoje, ', '')}</p>
-        </div>
+      <header className="topo-marca surge" style={{ '--d': 0 }}>
+        <Emblema className="emblema" />
+        <p className="logo" aria-label="Dinheiro da Sandra">
+          <span className="logo-dinheiro" aria-hidden="true">Dinheiro</span>
+          <span className="logo-sandra" aria-hidden="true">da Sandra</span>
+        </p>
+        <span className="enfeite" aria-hidden="true" />
       </header>
+      <div className="saudacao surge" style={{ '--d': 0.5 }}>
+        <h1 className="ola" tabIndex={-1}>Olá, Sandra!</h1>
+        <p className="hoje">{dia[0].toUpperCase() + dia.slice(1)}, {dataAmigavel(hoje).replace('Hoje, ', '')}</p>
+      </div>
 
       <section className="cartao-saldo surge" style={{ '--d': 1 }} aria-labelledby="saldo-t">
         <div className="cartao-topo">
-          <p className="cartao-marca" aria-hidden="true">Dinheiro da Sandra</p>
+          <h2 id="saldo-t">Quanto sobrou</h2>
           <Moedas className="moedas" />
         </div>
-        <h2 id="saldo-t">Quanto sobrou</h2>
         <p className={`valor-grande ${t.sobrou < 0 ? 'negativo' : ''}`} data-testid="sobrou" aria-live="off">
           {carregando ? '…' : brl(sobrou)}
         </p>

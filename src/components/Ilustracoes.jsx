@@ -78,3 +78,27 @@ export function Bolsa3D({ className = '' }) {
     </svg>
   )
 }
+
+// Emblema da marca: moeda de ouro polido com o "S" da Sandra e um coração rosa.
+export function Emblema({ className = '' }) {
+  const u = useId().replace(/:/g, '')
+  return (
+    <svg className={className} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+      <defs>
+        <Ouro id={`o${u}`} />
+        <linearGradient id={`b${u}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#D4AF37" /><stop offset="1" stopColor="#A66A00" /></linearGradient>
+        <radialGradient id={`c${u}`} cx=".4" cy=".35" r=".7"><stop offset="0" stopColor="#FFFFFF" /><stop offset=".6" stopColor="#FFF5BC" /><stop offset="1" stopColor="#F7E3A1" /></radialGradient>
+      </defs>
+      <circle cx="50" cy="53" r="44" fill={`url(#b${u})`} />
+      <circle cx="50" cy="50" r="44" fill={`url(#o${u})`} />
+      <circle cx="50" cy="50" r="35" fill={`url(#c${u})`} />
+      <circle cx="50" cy="50" r="35" fill="none" stroke="#D4AF37" strokeWidth="2" />
+      {Array.from({ length: 24 }, (_, i) => {
+        const a = (i / 24) * Math.PI * 2
+        return <circle key={i} cx={50 + Math.cos(a) * 39.5} cy={50 + Math.sin(a) * 39.5} r="1.3" fill="#FFF5BC" opacity=".8" />
+      })}
+      <text x="50" y="66" textAnchor="middle" fontSize="46" fontWeight="800" fill="#422D35" fontFamily="Figtree Variable, Figtree, sans-serif">S</text>
+      <path d="M71 26c-2.6-3.3-7.6-1.4-7.2 2.6.3 3 3.9 5.4 7.2 7.6 3.3-2.2 6.9-4.6 7.2-7.6.4-4-4.6-5.9-7.2-2.6z" fill="#CD7591" stroke="#FFFFFF" strokeWidth="1.5" />
+    </svg>
+  )
+}
