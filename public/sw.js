@@ -6,7 +6,7 @@ const scope = self.registration.scope;
 const ASSETS = __ASSETS__;
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(SHELL).then((c) => c.addAll([scope, ...ASSETS.map((a) => scope + a)])).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(SHELL).then((c) => c.addAll([scope, ...ASSETS.map((a) => scope + a)].map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== SHELL && k.startsWith('sandra-')).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
@@ -18,7 +18,7 @@ self.addEventListener('fetch', (e) => {
   if (url.origin !== location.origin || !url.href.startsWith(scope)) return;
   if (req.mode === 'navigate') {
     // Página: tenta a versão nova; sem internet, usa a guardada.
-    e.respondWith(fetch(req).then((res) => { if (res.ok) { const copy = res.clone(); caches.open(SHELL).then((c) => c.put(scope, copy)); } return res; }).catch(() => caches.match(scope)));
+    e.respondWith(fetch(req, { cache: 'no-cache' }).then((res) => { if (res.ok) { const copy = res.clone(); caches.open(SHELL).then((c) => c.put(scope, copy)); } return res; }).catch(() => caches.match(scope)));
     return;
   }
   e.respondWith(caches.match(req, { ignoreSearch: true }).then((hit) => hit || fetch(req).then((res) => { if (res.ok) { const copy = res.clone(); caches.open(SHELL).then((c) => c.put(req, copy)); } return res; })));

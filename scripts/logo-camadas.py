@@ -50,7 +50,7 @@ for nome, m in camadas.items():
     rgba[rgba[..., 3] < 4] = 0
     ys, xs = np.where(rgba[..., 3] > 0)
     x0, y0, x1, y1 = xs.min(), ys.min(), xs.max() + 1, ys.max() + 1
-    Image.fromarray(rgba[y0:y1, x0:x1], 'RGBA').save(f'public/logo/{nome}.webp', 'WEBP', quality=88, method=6)
+    Image.fromarray(rgba[y0:y1, x0:x1], 'RGBA').save(f'src/assets/logo/{nome}.webp', 'WEBP', quality=88, method=6)
     w, h = X1 - X0, Y1 - Y0
     pos[nome] = dict(left=round(x0 / w * 100, 2), top=round(y0 / h * 100, 2), width=round((x1 - x0) / w * 100, 2))
 print(json.dumps(pos))
