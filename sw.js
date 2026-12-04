@@ -1,9 +1,9 @@
 // Service worker do Dinheiro da Sandra: guarda o aplicativo no aparelho
 // para abrir mesmo sem internet. Os dados ficam no IndexedDB do aparelho.
-const VERSION = 'mx913raf';
+const VERSION = 'mx91xo0j';
 const SHELL = `sandra-${VERSION}`;
 const scope = self.registration.scope;
-const ASSETS = ["assets/figtree-latin-ext-wght-normal-DCwSJGxG.woff2","assets/figtree-latin-wght-normal-D_ZTVpCC.woff2","assets/index-BBi3IdZO.js","assets/index-BQQSiA9d.css","icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","icons/icon.svg","icons/maskable-512.png","logo/brilho.webp","logo/d.webp","logo/moedas.webp","logo/texto.webp","manifest.webmanifest"];
+const ASSETS = ["assets/figtree-latin-ext-wght-normal-DCwSJGxG.woff2","assets/figtree-latin-wght-normal-D_ZTVpCC.woff2","assets/index-F0JuEU7b.css","assets/index-y1FfNvqs.js","icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","icons/icon.svg","icons/maskable-512.png","logo/brilho.webp","logo/d.webp","logo/moedas.webp","logo/texto.webp","manifest.webmanifest"];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(SHELL).then((c) => c.addAll([scope, ...ASSETS.map((a) => scope + a)])).then(() => self.skipWaiting()));
